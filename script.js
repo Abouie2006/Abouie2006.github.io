@@ -346,7 +346,7 @@
         ]
       },
       tools: ["Python", "Scikit-learn", "CNN", "Grad-CAM", "Streamlit"],
-      repoUrl: "https://github.com/Abouie2006" // Replace with exact sub-repo URL once uploaded
+      repoUrl: "https://github.com/Abouie2006/skin-lesion-multimodal-ai"
     },
     {
       id: "adversarial-lab",
@@ -368,7 +368,7 @@
         ]
       },
       tools: ["AI Security", "IBM ART", "Foolbox", "Docker", "Linux"],
-      repoUrl: "https://github.com/Abouie2006" // Replace with exact sub-repo URL once uploaded
+      repoUrl: ""
     },
     {
       id: "bioplastic",
