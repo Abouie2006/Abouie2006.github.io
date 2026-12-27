@@ -287,11 +287,11 @@
       supervisorEmail: "F.hosseini@FHIT.ir",
       bullets: {
         fa: [
-          "سازماندهی، آماده‌سازی و استانداردسازی مجموعه‌داده رادیوگرافی دندانپزشکی شامل ۸۱۸ تصویر از نماهای پری‌آپیکال (PA) و پانورامیک (PANO).",
+          "سازماندهی، آماده‌سازی و استانداردسازی مجموعه‌داده رادیوگرافی دندانپزشکی شامل ۷۵۴ تصویر از نماهای پری‌آپیکال (PA) و پانورامیک (PANO).",
           "راه‌اندازی و مدیریت پروژه حاشیه‌نویسی تصاویر پزشکی در CVAT Cloud، ترسیم Bounding Box برای مکان‌یابی ایمپلنت‌ها و کنترل سازگاری و کیفیت برچسب‌ها جهت آموزش مدل‌های هوشمند تشخیص برند."
         ],
         en: [
-          "Organized, curated, and standardized a dental radiograph dataset comprising 818 images across periapical (PA) and panoramic (PANO) radiographic views.",
+          "Organized, curated, and standardized a dental radiograph dataset comprising 754 images across periapical (PA) and panoramic (PANO) radiographic views.",
           "Configured and managed the medical image annotation workflow in CVAT Cloud using structured Bounding Box localization, auditing label consistency and dataset quality to support AI-based implant brand recognition."
         ]
       },
@@ -478,24 +478,24 @@
   var caseStudies = {
     "dental-implant": {
       title: {
-        fa: "شناسایی برند ایمپلنت‌های دندانی (۸۱۸ رادیوگرافی PA / PANO)",
-        en: "AI-Based Dental Implant Brand Identification (818 Radiographs)"
+        fa: "شناسایی برند ایمپلنت‌های دندانی (۷۵۴ رادیوگرافی PA / PANO)",
+        en: "AI-Based Dental Implant Brand Identification (754 Radiographs)"
       },
       svgSteps: [
-        { title: "818 Radiographs", sub: "PA & PANO • De-ID", color: "#38bdf8" },
+        { title: "754 Radiographs", sub: "PA & PANO • De-ID", color: "#38bdf8" },
         { title: "CVAT Cloud", sub: "Bounding Box Spec", color: "#a78bfa" },
         { title: "QA & Audit", sub: "Label Consistency", color: "#f59e0b" },
         { title: "PyTorch / MONAI", sub: "Brand Classifier", color: "#10b981" }
       ],
       stats: {
         fa: [
-          { val: "818", lbl: "تصویر رادیوگرافی استانداردسازی‌شده" },
+          { val: "754", lbl: "تصویر رادیوگرافی استانداردسازی‌شده" },
           { val: "PA / PANO", lbl: "دو نمای تصویربرداری پری‌آپیکال و پانورامیک" },
           { val: "CVAT Cloud", lbl: "محیط برچسب‌گذاری Bounding Box" },
           { val: "De-identified", lbl: "حذف کامل مشخصات هویتی بیمار" }
         ],
         en: [
-          { val: "818", lbl: "Curated & Standardized Radiographs" },
+          { val: "754", lbl: "Curated & Standardized Radiographs" },
           { val: "PA / PANO", lbl: "Periapical & Panoramic Views" },
           { val: "CVAT Cloud", lbl: "Structured Bounding Box Workflow" },
           { val: "De-identified", lbl: "Zero Patient-Identifiable Exposure" }
@@ -777,13 +777,13 @@
         en: "Principles & Pitfalls of Standardized Radiograph Annotation in CVAT Cloud"
       },
       excerpt: {
-        fa: "تجربه‌های عملی حاصل از آماده‌سازی و حاشیه‌نویسی ۸۱۸ تصویر رادیوگرافی دندانی (PA/PANO) برای آموزش مدل‌های PyTorch و MONAI.",
-        en: "Practical lessons from curating and annotating 818 PA/PANO dental implant radiographs for PyTorch and MONAI pipelines."
+        fa: "تجربه‌های عملی حاصل از آماده‌سازی و حاشیه‌نویسی ۷۵۴ تصویر رادیوگرافی دندانی (PA/PANO) برای آموزش مدل‌های PyTorch و MONAI.",
+        en: "Practical lessons from curating and annotating 754 PA/PANO dental implant radiographs for PyTorch and MONAI pipelines."
       },
       tags: ["CVAT Cloud", "Dataset Curation", "MONAI", "PA / PANO"],
       body: {
         fa: [
-          "<p>در پروژه‌های هوش مصنوعی پزشکی، کیفیت مدل هرگز از کیفیت برچسب‌های مجموعه‌داده فراتر نمی‌رود. در پژوهش شناسایی برند ایمپلنت‌های دندانی روی <strong>۸۱۸ تصویر رادیوگرافی</strong> از نماهای پری‌آپیکال (<code>PA</code>) و پانورامیک (<code>PANO</code>)، بخش مهمی از زمان کار به طراحی پروتکل حاشیه‌نویسی استاندارد اختصاص یافت.</p>",
+          "<p>در پروژه‌های هوش مصنوعی پزشکی، کیفیت مدل هرگز از کیفیت برچسب‌های مجموعه‌داده فراتر نمی‌رود. در پژوهش شناسایی برند ایمپلنت‌های دندانی روی <strong>۷۵۴ تصویر رادیوگرافی</strong> از نماهای پری‌آپیکال (<code>PA</code>) و پانورامیک (<code>PANO</code>)، بخش مهمی از زمان کار به طراحی پروتکل حاشیه‌نویسی استاندارد اختصاص یافت.</p>",
           "<h4>۱. تفکیک واضح نماهای تصویربرداری</h4>",
           "<p>تصاویر <code>PA</code> جزئیات رزوه و هندسه ایمپلنت را با وضوح موضعی بیشتری نشان می‌دهند، در حالی که تصاویر <code>PANO</code> زمینه کامل فک را پوشش می‌دهند اما ممکن است دچار بزرگ‌نمایی یا هم‌پوشانی شوند. استانداردسازی ساختار نام‌گذاری و برچسب‌ها از ابتدا جلوی اختلاط داده در مرحله اعتبارسنجی (Data Leakage) را می‌گیرد.</p>",
           "<h4>۲. یکپارچگی حاشیه‌های Bounding Box</h4>",
@@ -792,7 +792,7 @@
           "<p>بازبینی تصادفی دسته‌های برچسب‌گذاری‌شده، حذف تصاویر مخدوش و اطمینان از پاک‌سازی کامل اطلاعات هویتی بیمار (De-identification) سه ستون اصلی یک دیتاست پژوهشی قابل اتکا هستند.</p>"
         ],
         en: [
-          "<p>In medical AI, model reliability is strictly bounded by dataset curation quality. While preparing <strong>818 dental radiographs</strong> spanning periapical (<code>PA</code>) and panoramic (<code>PANO</code>) views for implant brand identification, annotation protocol design proved just as critical as model architecture.</p>",
+          "<p>In medical AI, model reliability is strictly bounded by dataset curation quality. While preparing <strong>754 dental radiographs</strong> spanning periapical (<code>PA</code>) and panoramic (<code>PANO</code>) views for implant brand identification, annotation protocol design proved just as critical as model architecture.</p>",
           "<h4>1. Stratify Radiographic Views Early</h4>",
           "<p><code>PA</code> views expose fine thread geometry at local resolution, whereas <code>PANO</code> scans capture global arch context with occasional projection distortion. Clean view tagging and naming conventions prevent unintended leakage across train/validation splits.</p>",
           "<h4>2. Tighten Bounding Box Consistency</h4>",
@@ -905,8 +905,8 @@
         en: "ML Specialization, ORCID Registration & Two Active Medical AI Manuscripts"
       },
       desc: {
-        fa: "دریافت گواهی سه‌گانه تخصصی استنفورد و DeepLearning.AI زیر نظر Andrew Ng (JFWPA4PKE8FV) هم‌زمان با پیشرفت پژوهش‌های ایمپلنت دندانی (۸۱۸ تصویر) و MRI مغز.",
-        en: "Completed Stanford Online & DeepLearning.AI 3-course specialization under Andrew Ng (JFWPA4PKE8FV) alongside ongoing dental implant (818 images) and brain MRI manuscripts."
+        fa: "دریافت گواهی سه‌گانه تخصصی استنفورد و DeepLearning.AI زیر نظر Andrew Ng (JFWPA4PKE8FV) هم‌زمان با پیشرفت پژوهش‌های ایمپلنت دندانی (۷۵۴ تصویر) و MRI مغز.",
+        en: "Completed Stanford Online & DeepLearning.AI 3-course specialization under Andrew Ng (JFWPA4PKE8FV) alongside ongoing dental implant (754 images) and brain MRI manuscripts."
       }
     },
     {
