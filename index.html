@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark" data-section="home" data-motion="active">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem("portfolio_theme");
+        if (theme !== "light" && theme !== "dark") theme = "dark";
+        root.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = theme;
+
+        var params = null;
+        try { params = new URLSearchParams(window.location.search); } catch (e) {}
+        var urlLang = params ? (params.get("lang") || "").toLowerCase() : "";
+        if (urlLang !== "en" && urlLang !== "fa") {
+          var m = window.location.search.match(/[?&]lang=(en|fa)(&|$)/i);
+          urlLang = m ? m[1].toLowerCase() : "";
+        }
+        var lang = urlLang || localStorage.getItem("portfolio_lang") || "fa";
+        if (lang !== "en" && lang !== "fa") lang = "fa";
+        root.lang = lang;
+        root.dir = lang === "fa" ? "rtl" : "ltr";
+
+        var savedMotion = localStorage.getItem("portfolio_motion");
+        var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var motion = (savedMotion === "paused" || savedMotion === "active")
+          ? savedMotion
+          : (prefersReduced ? "paused" : "active");
+        root.setAttribute("data-motion", motion);
+
+        var h = (window.location.hash || "").replace("#", "").toLowerCase();
+        var map = {
+          home: "home", top: "home", about: "home",
+          research: "research", projects: "research",
+          certificates: "certificates", certifications: "certificates", showcase: "certificates",
+          cv: "cv", education: "cv", skills: "cv", honors: "cv", "cv-downloads": "cv",
+          blog: "blog", notes: "blog",
+          now: "now", contact: "now"
+        };
+        root.setAttribute("data-section", map[h] || "home");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <title>معصومه ابویی مهریزی | پژوهشگر علوم کامپیوتر، هوش مصنوعی پزشکی و امنیت AI</title>
+  <meta name="description" content="وب‌سایت شخصی و پورتفولیوی آکادمیک معصومه ابویی مهریزی (Masoome Abouie Mehrizi): پژوهشگر علوم کامپیوتر در دانشگاه آزاد اسلامی واحد تهران مرکزی، متمرکز بر Privacy-Preserving Medical AI، AI Security، Differential Privacy (DP-SGD)، Federated Learning، BraTS 2020، EfficientNet-B0 و MediGuard AI.">
+  <meta name="keywords" content="معصومه ابویی مهریزی, Masoome Abouie Mehrizi, ORCID 0009-0004-6214-1332, Privacy-Preserving Medical AI, AI Security, Differential Privacy (DP-SGD), Federated Learning, Uncertainty Calibration, BraTS 2020, EfficientNet-B0, HAM10000 Multimodal AI, MediGuard AI, PyTorch, MONAI, CVAT Cloud">
+  <meta name="author" content="Masoome Abouie Mehrizi">
+
+  <!-- Open Graph & Social Preview Banner (1200x630) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://abouie2006.github.io/">
+  <meta property="og:title" content="Masoome Abouie Mehrizi | Privacy-Preserving Medical AI & AI Security">
+  <meta property="og:description" content="Computer Science researcher specializing in Privacy-Preserving Medical AI, AI Security, Multimodal Clinical Vision (0.9513 Macro ROC-AUC), and Uncertainty Calibration. ORCID: 0009-0004-6214-1332">
+  <meta property="og:image" content="https://abouie2006.github.io/assets/og-banner.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Masoome Abouie Mehrizi: Academic Research Portfolio">
+
+  <!-- Twitter / X Large Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Masoome Abouie Mehrizi | Privacy-Preserving Medical AI & AI Security">
+  <meta name="twitter:description" content="Computer Science researcher at IAUCTB focusing on Privacy-Preserving Medical AI, AI Security, Differential Privacy, Federated Learning, and Uncertainty-Aware Medical Vision.">
+  <meta name="twitter:image" content="https://abouie2006.github.io/assets/og-banner.png">
+
+  <!-- Solid Inline SVG Favicon (MA Shield Monogram, zero gradients) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071022'/%3E%3Cpath d='M32 8L52 16V31C52 44 43 52 32 56C21 52 12 44 12 31V16L32 8Z' fill='%23162642' stroke='%23dec686' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='20' font-weight='800' fill='%23dec686'%3EMA%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts with graceful offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data (JSON-LD Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Masoome Abouie Mehrizi",
+    "alternateName": ["معصومه ابویی مهریزی", "Masoume Abouie Mehrizi", "Masoumeh Abouie Mehrizi"],
+    "jobTitle": "Computer Science Researcher: Privacy-Preserving Medical AI & AI Security",
+    "url": "https://abouie2006.github.io/",
+    "image": "https://abouie2006.github.io/assets/portrait.jpg",
+    "email": "mailto:masoomeabouie2018@gmail.com",
+    "telephone": "+989126349346",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tehran",
+      "addressCountry": "IR"
+    },
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Islamic Azad University, Central Tehran Branch"
+    },
+    "alumniOf": {
+      "@type": "HighSchool",
+      "name": "Farzanegan 1 High School (SAMPAD), Tehran"
+    },
+    "sameAs": [
+      "https://orcid.org/0009-0004-6214-1332",
+      "https://www.linkedin.com/in/masoome-abouie-mehrizi-b6771b40a",
+      "https://github.com/Abouie2006",
+      "https://t.me/abouiemhrz"
+    ],
+    "knowsAbout": [
+      "Privacy-Preserving Medical AI",
+      "AI Security",
+      "Adversarial Machine Learning",
+      "Differential Privacy (DP-SGD)",
+      "Federated Learning",
+      "Homomorphic Encryption & SMPC",
+      "Medical Computer Vision",
+      "Uncertainty Quantification & Calibration",
+      "Explainable AI (Grad-CAM, SHAP)",
+      "PyTorch",
+      "MONAI"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">رفتن به محتوای اصلی</a>
+
+  <!-- Interactive Floating Neural-Constellation Dot Canvas (matches reference site) -->
+  <canvas id="motion-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Desktop Chapter Rail (switches active tab) -->
+  <nav class="chapter-rail" id="chapterRail" aria-label="Section chapters">
+    <a href="#home" class="rail-item is-active" data-rail-section="home">
+      <span class="rail-label" data-i18n="nav_home">خانه</span>
+      <span class="rail-num">01</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#research" class="rail-item" data-rail-section="research">
+      <span class="rail-label" data-i18n="nav_research">پژوهش‌ها</span>
+      <span class="rail-num">02</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#certificates" class="rail-item" data-rail-section="certificates">
+      <span class="rail-label" data-i18n="nav_certificates">گواهینامه‌ها</span>
+      <span class="rail-num">03</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#cv" class="rail-item" data-rail-section="cv">
+      <span class="rail-label" data-i18n="nav_cv">رزومه</span>
+      <span class="rail-num">04</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#blog" class="rail-item" data-rail-section="blog">
+      <span class="rail-label" data-i18n="nav_blog">یادداشت‌ها</span>
+      <span class="rail-num">05</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#now" class="rail-item" data-rail-section="now">
+      <span class="rail-label" data-i18n="nav_now">اکنون</span>
+      <span class="rail-num">06</span>
+      <span class="rail-dot" aria-hidden="true"></span>
+    </a>
+  </nav>
+
+  <!-- STICKY SHRINKING NAVBAR (6 jewel-dot tabs + mobile horizontal scroll row) -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav-section="home" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">MA</span>
+        <span class="brand-name" data-i18n="nav_brand">معصومه ابویی مهریزی</span>
+      </a>
+
+      <nav class="nav-scroll-wrap" aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li>
+            <a href="#home" class="active" data-nav-section="home" aria-current="page">
+              <span class="nav-dot dot-home" aria-hidden="true"></span>
+              <span data-i18n="nav_home">خانه</span>
+            </a>
+          </li>
+          <li>
+            <a href="#research" data-nav-section="research">
+              <span class="nav-dot dot-research" aria-hidden="true"></span>
+              <span data-i18n="nav_research">پژوهش‌ها</span>
+            </a>
+          </li>
+          <li>
+            <a href="#certificates" data-nav-section="certificates">
+              <span class="nav-dot dot-certificates" aria-hidden="true"></span>
+              <span data-i18n="nav_certificates">گواهینامه‌ها</span>
+            </a>
+          </li>
+          <li>
+            <a href="#cv" data-nav-section="cv">
+              <span class="nav-dot dot-cv" aria-hidden="true"></span>
+              <span data-i18n="nav_cv">رزومه</span>
+            </a>
+          </li>
+          <li>
+            <a href="#blog" data-nav-section="blog">
+              <span class="nav-dot dot-blog" aria-hidden="true"></span>
+              <span data-i18n="nav_blog">یادداشت‌ها</span>
+            </a>
+          </li>
+          <li>
+            <a href="#now" data-nav-section="now">
+              <span class="nav-dot dot-now" aria-hidden="true"></span>
+              <span data-i18n="nav_now">اکنون</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="pill-ctrl cmd-trigger" id="cmdTrigger" aria-haspopup="dialog" aria-controls="cmdDialog" aria-label="Open command palette">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-hint-text" data-i18n="cmd_btn">جستجو</span>
+          <kbd class="cmd-kbd ltr">⌘K</kbd>
+        </button>
+
+        <button type="button" class="pill-ctrl lang-btn" id="langToggle" aria-label="Switch language">
+          <span id="langToggleLabel">EN</span>
+        </button>
+
+        <!-- WCAG 2.2.2 Pause/Resume motion toggle -->
+        <button type="button" class="circle-btn" id="motionToggle" aria-label="توقف حرکت" title="توقف حرکت">
+          <svg id="motionIconPause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg id="motionIconPlay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+
+        <button type="button" class="circle-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <a href="./assets/CV_Masoome_Abouie_Mehrizi_FA.pdf" download class="btn btn-primary btn-sm btn-magnetic nav-cv-btn" id="navCvLink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="nav_download_cv">دانلود رزومه</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================================================================
+         TAB 1: HOME (Hero, Metrics, Featured Ledger, About, Cert & Note Previews)
+         NOTE: Motion scrollytelling showcase lives ONLY on Certificates tab!
+         ================================================================ -->
+    <div class="view-panel is-active" id="panel-home" data-view="home">
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="availability-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span data-i18n="hero_availability">آماده همکاری‌های پژوهشی و علمی بین‌المللی</span>
+              </div>
+
+              <h1 class="hero-title" data-i18n="hero_name">معصومه ابویی مهریزی</h1>
+              <p class="hero-subtitle-en" data-i18n="hero_alt_name"><span class="ltr">Masoome Abouie Mehrizi</span> <span class="muted-inline">(ثبت گواهینامه‌ها: <span class="ltr">Masoume / Masoumeh Abouie Mehrizi</span>)</span></p>
+
+              <p class="hero-role" data-i18n="hero_role">پژوهشگر علوم کامپیوتر | هوش مصنوعی پزشکی حافظ حریم خصوصی و امنیت هوش مصنوعی</p>
+
+              <p class="hero-summary" data-i18n="hero_summary">دانشجوی ترم ۳ کارشناسی علوم کامپیوتر در دانشگاه آزاد اسلامی واحد تهران مرکزی و فارغ‌التحصیل سمپاد (فرزانگان ۱ تهران). همکار در دو مقاله علمی زیر نظر دکتر فرهنگ حسینی (پالایش رابطه‌ای ۷۵۴ رادیوگرافی ایمپلنت دندانی و بخش‌بندی تومور مغزی BraTS 2020 با برآورد عدم‌قطعیت)، توسعه‌دهنده پایپ‌لاین چندوجهی HAM10000 (ROC-AUC = 0.9513) و مؤلف دوره آزمایشگاه‌محور ۱۲‌جلدی امنیت هوش مصنوعی و حریم خصوصی پزشکی.</p>
+
+              <div class="hero-meta-row">
+                <span class="hero-meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span data-i18n="hero_location">تهران، ایران</span>
+                </span>
+                <span class="hero-meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <span data-i18n="hero_affiliation">دانشگاه آزاد اسلامی واحد تهران مرکزی (IAUCTB)</span>
+                </span>
+              </div>
+
+              <div class="track-tags">
+                <span class="pill pill-accent"><span class="ltr">Privacy-Preserving Medical AI</span></span>
+                <span class="pill"><span class="ltr">AI Security</span></span>
+                <span class="pill"><span class="ltr">DP-SGD &amp; Federated Learning</span></span>
+                <span class="pill"><span class="ltr">Uncertainty &amp; XAI</span></span>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="./assets/CV_Masoome_Abouie_Mehrizi_FA.pdf" download class="btn btn-primary btn-magnetic" id="heroCvDirectLink">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="hero_cta_cv_direct">دانلود رزومه به‌روز (PDF)</span>
+                </a>
+                <a href="#cv" data-nav-section="cv" class="btn btn-secondary btn-magnetic" data-i18n="hero_cta_cv_interactive">پیش‌نمایش رزومه تعاملی</a>
+                <a href="#research" data-nav-section="research" class="btn btn-ghost btn-magnetic" data-i18n="hero_cta_research">آزمایشگاه و پژوهش‌ها</a>
+              </div>
+
+              <div class="social-row">
+                <a href="https://orcid.org/0009-0004-6214-1332" target="_blank" rel="noopener noreferrer" class="social-pill social-pill-orcid">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
+                  <span class="ltr">ORCID</span>
+                </a>
+                <a href="https://www.linkedin.com/in/masoome-abouie-mehrizi-b6771b40a" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  <span class="ltr">LinkedIn</span>
+                </a>
+                <a href="https://github.com/Abouie2006" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                  <span class="ltr">GitHub</span>
+                </a>
+                <a href="https://t.me/abouiemhrz" target="_blank" rel="noopener noreferrer" class="social-pill social-pill-telegram">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.42c.24-.98-.35-1.36-.99-1.12L2.88 10.3c-1.23.48-1.21 1.18-.22 1.48l4.62 1.44 10.71-6.75c.5-.31.96-.14.58.2L9.9 14.5l-.32 4.74c.47 0 .68-.21.94-.46l2.25-2.18 4.68 3.46c.86.48 1.48.23 1.7-.8l3.08-14.5c0-.02-.29-.34-.29-.34z"/></svg>
+                  <span class="ltr">@abouiemhrz</span>
+                </a>
+                <a href="mailto:masoomeabouie2018@gmail.com" class="social-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span class="ltr">masoomeabouie2018@gmail.com</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Formal Academic Researcher Profile Card -->
+            <div class="hero-visual-wrap">
+              <aside class="profile-card tilt-card" data-tilt aria-label="Researcher Profile Card">
+                <div class="portrait-ring">
+                  <img class="portrait-img" src="./assets/portrait.jpg" width="800" height="800" alt="Masoome Abouie Mehrizi: Academic Portrait">
+                  <span class="portrait-badge-dot" title="Verified ORCID Researcher">iD</span>
+                </div>
+
+                <div class="profile-name-mini" data-i18n="profile_card_name">معصومه ابویی مهریزی</div>
+                <p class="profile-affil" data-i18n="profile_card_affil">علوم کامپیوتر · دانشگاه آزاد تهران مرکزی</p>
+
+                <a class="orcid-badge" href="https://orcid.org/0009-0004-6214-1332" target="_blank" rel="noopener noreferrer">
+                  <span class="orcid-id-dot" aria-hidden="true">iD</span>
+                  <span class="ltr">0009-0004-6214-1332</span>
+                </a>
+
+                <div class="profile-focus-chips">
+                  <span class="tech-tag primary"><span class="ltr">PyTorch</span></span>
+                  <span class="tech-tag primary"><span class="ltr">MONAI</span></span>
+                  <span class="tech-tag primary"><span class="ltr">DP-SGD / FL</span></span>
+                  <span class="tech-tag"><span class="ltr">EfficientNet</span></span>
+                  <span class="tech-tag"><span class="ltr">U-Net</span></span>
+                  <span class="tech-tag"><span class="ltr">CVAT Cloud</span></span>
+                </div>
+
+                <div class="telemetry-strip" aria-label="Verified research telemetry">
+                  <div class="telemetry-item">
+                    <span class="telemetry-dot ok" aria-hidden="true"></span>
+                    <span class="mono ltr" data-i18n="telemetry_repos">GitHub: 2 Public Medical AI Repos</span>
+                  </div>
+                  <div class="telemetry-item">
+                    <span class="telemetry-dot accent" aria-hidden="true"></span>
+                    <span class="mono ltr" data-i18n="telemetry_orcid">ORCID Verified · Updated Dec 2026</span>
+                  </div>
+                </div>
+
+                <div class="visual-caption">
+                  <strong data-i18n="hero_card_title">محور پژوهشی</strong>
+                  <span class="ltr" style="font-size:0.78rem;">Medical AI × AI Security</span>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- 4 Key Factual Metric Cards (Zero GPA, Decimal Count-Up Support) -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-value"><span class="ltr" data-count-target="0.9513" data-count-decimals="4">0.9513</span></div>
+              <div class="metric-label" data-i18n="metric_1_label">Macro ROC-AUC در تریاژ چندوجهی HAM10000 (بهبود ۱۳٫۲ واحدی Bal. Acc)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value"><span class="ltr" data-count-target="754">754</span></div>
+              <div class="metric-label" data-i18n="metric_2_label">رادیوگرافی دندانی یکتای تاییدشده (۲٬۴۹۱ ایمپلنت · مدل داده رابطه‌ای)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value"><span class="ltr" data-count-target="12">12</span></div>
+              <div class="metric-label" data-i18n="metric_3_label">جلد و آزمایشگاه عملی امنیت AI و حریم خصوصی پزشکی (MediGuard AI)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value"><span class="ltr" data-count-target="2">2</span></div>
+              <div class="metric-label" data-i18n="metric_4_label">مقاله علمی فعال + ۱۳ گواهینامه و لوح مستند</div>
+            </div>
+          </div>
+
+          <!-- Homepage Featured Research Ledger (hover floating preview) -->
+          <div class="ledger-block">
+            <div class="ledger-head">
+              <div class="section-kicker" data-i18n="ledger_kicker">فهرست منتخب</div>
+              <h2 class="ledger-title" data-i18n="ledger_title">نگاه سریع به محورهای کلیدی</h2>
+            </div>
+            <div class="ledger-list" id="ledgerContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Editorial Section -->
+      <section class="section section-alt" id="about">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="about_kicker">معرفی و چشم‌انداز پژوهشی</div>
+            <h2 class="section-title" data-i18n="about_title">درباره من</h2>
+            <p class="section-desc" data-i18n="about_subtitle">پژوهش در تقاطع هوش مصنوعی پزشکی، بینایی ماشین و امنیت سیستم‌های یادگیری عمیق.</p>
+          </div>
+
+          <div class="about-editorial">
+            <div class="about-bio">
+              <p data-i18n="about_p1">دانشجوی ترم ۳ کارشناسی علوم کامپیوتر در دانشگاه آزاد اسلامی واحد تهران مرکزی و فارغ‌التحصیل سمپاد (فرزانگان ۱ تهران)، دارای گواهی تخصصی Machine Learning Specialization از استنفورد و DeepLearning.AI، دوره ۶۰ ساعته پایتون و یادگیری عمیق دانشگاه تهران و گواهی دومین اجلاس بین‌المللی 2nd MedAI Summit.</p>
+              <p class="about-goal-note" data-i18n="about_p2">دارای تجربه عملی در PyTorch، MONAI، بینایی ماشین چندوجهی پزشکی (EfficientNet-B0/Grad-CAM با Macro ROC-AUC = 0.9513 روی HAM10000)، طراحی پایگاه‌داده رابطه‌ای تصاویر پزشکی (۷۵۴ رادیوگرافی تاییدشده از ۸۸۲ فایل خام) و حاشیه‌نویسی در CVAT Cloud؛ همکار در دو مقاله علمی زیر نظر دکتر فرهنگ حسینی و مؤلف یک دوره آزمایشگاه‌محور ۱۲‌جلدی در Privacy-Preserving Medical AI، AI Security و امنیت سایبری سلامت.</p>
+            </div>
+
+            <ol class="thesis-list">
+              <li class="thesis-item">
+                <span class="thesis-num">01</span>
+                <div>
+                  <h3 data-i18n="pillar_1_title">هوش مصنوعی پزشکی حافظ حریم خصوصی</h3>
+                  <p data-i18n="pillar_1_desc">پیاده‌سازی و مطالعه حریم خصوصی تفاضلی (DP-SGD)، یادگیری فدرال، رمزنگاری همومورفیک و SMPC در کنار مهندسی پایگاه‌داده رابطه‌ای بی‌هویت‌سازی‌شده و ابزارهای خودکار حفظ حریم خصوصی در CI.</p>
+                </div>
+              </li>
+              <li class="thesis-item">
+                <span class="thesis-num">02</span>
+                <div>
+                  <h3 data-i18n="pillar_2_title">امنیت هوش مصنوعی و مقاومت خصمانه</h3>
+                  <p data-i18n="pillar_2_desc">ممیزی آسیب‌پذیری مدل‌های یادگیری عمیق در برابر حملات و دفاع‌های خصمانه (FGSM/PGD، Randomized Smoothing)، استنتاج عضویت، IBM ART، Foolbox و امنیت سایبری سلامت (IoMT، MITRE ATT&CK و NIST AI 100-2).</p>
+                </div>
+              </li>
+              <li class="thesis-item">
+                <span class="thesis-num">03</span>
+                <div>
+                  <h3 data-i18n="pillar_3_title">بینایی ماشین پزشکی، عدم‌قطعیت و XAI</h3>
+                  <p data-i18n="pillar_3_desc">طراحی پایپ‌لاین‌های چندوجهی بدون نشت داده با PyTorch، MONAI، timm و OpenCV، کالیبراسیون و برآورد عدم‌قطعیت (U-Net، Temperature Scaling، MC Dropout) و تفسیرپذیری بالینی با Grad-CAM و SHAP.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home Preview Strip: Featured Certificates -->
+      <section class="section" id="home-certs-preview">
+        <div class="container">
+          <div class="section-head-split">
+            <div class="section-header" style="margin-bottom:0;">
+              <div class="section-kicker" data-i18n="home_certs_kicker">مستندات پیوست‌شده</div>
+              <h2 class="section-title" data-i18n="home_certs_title">منتخب گواهینامه‌ها و افتخارات</h2>
+            </div>
+            <a href="#certificates" data-nav-section="certificates" class="btn btn-secondary btn-sm btn-magnetic" data-i18n="home_certs_all">مشاهده همه ۱۳ مدرک و نمایش تعاملی</a>
+          </div>
+          <div class="home-certs-grid" id="homeCertsContainer"></div>
+        </div>
+      </section>
+
+      <!-- Home Preview Strip: Latest Notes -->
+      <section class="section section-alt" id="home-notes-preview">
+        <div class="container">
+          <div class="section-head-split">
+            <div class="section-header" style="margin-bottom:0;">
+              <div class="section-kicker" data-i18n="notes_kicker">یادداشت‌های تخصصی</div>
+              <h2 class="section-title" data-i18n="home_notes_title">تازه‌ترین یادداشت‌های پژوهشی</h2>
+            </div>
+            <a href="#blog" data-nav-section="blog" class="btn btn-secondary btn-sm btn-magnetic" data-i18n="home_notes_all">رفتن به بخش یادداشت‌ها</a>
+          </div>
+          <div class="grid-3" id="homeNotesContainer"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         TAB 2: RESEARCH (Manuscripts + Projects)
+         ================================================================ -->
+    <div class="view-panel" id="panel-research" data-view="research">
+      <section class="section" id="research">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="research_kicker">فعالیت‌های علمی</div>
+            <h1 class="section-title" data-i18n="research_title">پژوهش‌های علمی و مقالات در دست تدوین</h1>
+            <p class="section-desc" data-i18n="research_subtitle">دو پژوهش فعال در حوزه تصویربرداری پزشکی زیر نظر دکتر فرهنگ حسینی، همراه با مخزن کد، معماری فنی و ارجاع علمی BibTeX.</p>
+          </div>
+
+          <div class="grid-2" id="researchContainer"></div>
+        </div>
+      </section>
+
+      <!-- Interactive AI Systems & Security Workbench -->
+      <section class="section section-alt" id="ai-workbench">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="wb_kicker">آزمایشگاه تعاملی</div>
+            <h2 class="section-title" data-i18n="wb_title">میز کار سیستم‌های هوش مصنوعی، امنیت و کالیبراسیون</h2>
+            <p class="section-desc" data-i18n="wb_subtitle">مرور تعاملی دوره ۱۲‌جلدی امنیت AI و حریم خصوصی پزشکی، نتایج کمی بنچمارک چندوجهی HAM10000 و شبیه‌ساز مفهومی ریسک–پوشش پروتکل BraTS 2020.</p>
+          </div>
+
+          <div class="workbench-shell">
+            <div class="wb-tabs" role="tablist" aria-label="AI Systems Workbench Tabs">
+              <button type="button" class="wb-tab is-active" data-wb-tab="curriculum" role="tab" aria-selected="true" aria-controls="wb-panel-curriculum" id="wb-tab-curriculum">
+                <span class="wb-tab-idx mono">01</span>
+                <span data-i18n="wb_tab_curriculum">دوره ۱۲‌جلدی حریم خصوصی و امنیت AI</span>
+              </button>
+              <button type="button" class="wb-tab" data-wb-tab="ham10000" role="tab" aria-selected="false" aria-controls="wb-panel-ham10000" id="wb-tab-ham10000">
+                <span class="wb-tab-idx mono">02</span>
+                <span data-i18n="wb_tab_ham">بنچمارک چندوجهی HAM10000</span>
+              </button>
+              <button type="button" class="wb-tab" data-wb-tab="brats" role="tab" aria-selected="false" aria-controls="wb-panel-brats" id="wb-tab-brats">
+                <span class="wb-tab-idx mono">03</span>
+                <span data-i18n="wb_tab_brats">شبیه‌ساز عدم‌قطعیت BraTS 2020</span>
+              </button>
+            </div>
+
+            <div class="wb-panel is-active" id="wb-panel-curriculum" role="tabpanel" aria-labelledby="wb-tab-curriculum"></div>
+            <div class="wb-panel" id="wb-panel-ham10000" role="tabpanel" aria-labelledby="wb-tab-ham10000" hidden></div>
+            <div class="wb-panel" id="wb-panel-brats" role="tabpanel" aria-labelledby="wb-tab-brats" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="projects_kicker">تجربه‌های عملی</div>
+            <h2 class="section-title" data-i18n="projects_title">پروژه‌های منتخب دانشگاهی و مستقل</h2>
+            <p class="section-desc" data-i18n="projects_subtitle">از دوره جامع ۱۲‌جلدی حریم خصوصی و امنیت AI و تریاژ چندوجهی HAM10000 تا ممیزی مقاومت خصمانه و پژوهش زیست‌محیطی برگزیده.</p>
+          </div>
+
+          <div class="grid-2" id="projectsContainer"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         TAB 3: CERTIFICATES (Pinned Scrollytelling Showcase + Full Archive)
+         Motion scrolling effect lives EXCLUSIVELY inside this tab!
+         ================================================================ -->
+    <div class="view-panel" id="panel-certificates" data-view="certificates">
+      <h1 class="sr-only" data-i18n="cert_title">گواهینامه‌های تخصصی، اجلاس‌ها و افتخارات</h1>
+
+      <!-- Pinned Motion Scrolling Showcase (all 13 certificates, framed by top & bottom lines) -->
+      <section class="showcase-section" id="showcase" data-active-track="1" aria-label="Certificates motion showcase">
+        <div class="showcase-sticky">
+          <div class="showcase-bg-stack" id="showcaseBgStack" aria-hidden="true"></div>
+
+          <div class="container showcase-stage">
+            <div class="showcase-viewport" id="showcaseViewport"></div>
+          </div>
+        </div>
+
+        <div class="showcase-triggers" id="showcaseTriggers" aria-hidden="true"></div>
+      </section>
+
+      <!-- Core Academic & International Credentials Highlight Strip -->
+      <section class="section section-alt cert-highlight-section" id="core-credentials">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:22px;">
+            <div class="section-kicker" data-i18n="cred_strip_kicker">مدارک شاخص آکادمیک</div>
+            <h2 class="section-title" data-i18n="cred_strip_title">گواهینامه‌های کلیدی هوش مصنوعی و پزشکی</h2>
+          </div>
+          <div class="cred-highlight-grid" id="coreCredsContainer"></div>
+        </div>
+      </section>
+
+      <!-- Full Archival Certificate Ledger with Filter + Search -->
+      <section class="section" id="certifications">
+        <div class="container">
+          <div class="cert-toolbar">
+            <div class="filter-bar" role="tablist" aria-label="Filter certificates">
+              <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter_all">همه</button>
+              <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false" data-i18n="filter_ai">هوش مصنوعی و یادگیری ماشین</button>
+              <button type="button" class="filter-btn" data-filter="medical" role="tab" aria-selected="false" data-i18n="filter_medical">پزشکی و علم</button>
+              <button type="button" class="filter-btn" data-filter="tech" role="tab" aria-selected="false" data-i18n="filter_tech">فنی و نرم‌افزار</button>
+              <button type="button" class="filter-btn" data-filter="honors" role="tab" aria-selected="false" data-i18n="filter_honors">افتخارات و جشنواره‌ها</button>
+            </div>
+
+            <div class="cert-search-wrap">
+              <label class="sr-only" for="certSearchInput" data-i18n="cert_search_label">جستجوی گواهینامه‌ها</label>
+              <input type="search" id="certSearchInput" class="cert-search-input" placeholder="جستجو بر اساس عنوان یا صادرکننده..." autocomplete="off">
+            </div>
+          </div>
+
+          <ol class="cert-ledger-list" id="certificationsContainer"></ol>
+          <p class="cert-empty-msg" id="certEmptyMsg" hidden data-i18n="cert_empty">گواهینامه‌ای مطابق جستجوی شما پیدا نشد.</p>
+
+          <div class="verify-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <p data-i18n="cert_verify_note">نکته حریم خصوصی و تطبیق مدارک: کد ملی، شماره‌های اداری و عکس پرسنلی مدارک ایرانی در تمام پیش‌نمایش‌ها و فایل‌های PDF این وب‌سایت به‌صورت دائمی پوشانده و حذف شده‌اند. در نسخه انگلیسی سایت، برای ۶ مدرک فارسی نسخه ترجمه‌شده انگلیسی بدون عکس و شماره شناسه نمایش داده می‌شود. نام لاتین روی مدارک بین‌المللی به شکل‌های Masoome Abouie Mehrizi، Masoume Abouie Mehrizi و Masoumeh Abouie Mehrizi درج شده است.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         TAB 4: CV (Education, Timeline, Skills, Honors, Download Hub)
+         ================================================================ -->
+    <div class="view-panel" id="panel-cv" data-view="cv">
+      <section class="section cv-top-section">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:20px;">
+            <div class="section-kicker" data-i18n="cv_page_kicker">رزومه جامع آکادمیک</div>
+            <h1 class="section-title" data-i18n="cv_page_title">سوابق تحصیلی، مهارت‌ها و افتخارات</h1>
+            <p class="section-desc" data-i18n="cv_page_subtitle">مسیر علمی، توانمندی‌های فنی، افتخارات رسمی و فایل‌های قابل چاپ A4 به دو زبان فارسی و انگلیسی.</p>
+          </div>
+
+          <div class="cv-top-actions">
+            <div class="cv-jump-bar" aria-label="CV subsections">
+              <a href="#education" class="pill pill-accent" data-cv-jump="education" data-i18n="cv_jump_edu">تحصیلات</a>
+              <a href="#skills" class="pill" data-cv-jump="skills" data-i18n="cv_jump_skills">مهارت‌ها</a>
+              <a href="#honors" class="pill" data-cv-jump="honors" data-i18n="cv_jump_honors">افتخارات</a>
+              <a href="#cv-downloads" class="pill" data-cv-jump="cv-downloads" data-i18n="cv_jump_downloads">پیش‌نمایش و دانلود PDF</a>
+              <a href="#certificates" data-nav-section="certificates" class="pill" data-i18n="cv_jump_certs">آرشیو ۱۳ مدرک</a>
+            </div>
+            <div class="cv-quick-downloads">
+              <a href="./assets/CV_Masoome_Abouie_Mehrizi_FA.pdf" download class="btn btn-primary btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="cv_quick_fa">رزومه فارسی (PDF)</span>
+              </a>
+              <a href="./assets/CV_Masoome_Abouie_Mehrizi_EN.pdf" download class="btn btn-secondary btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="cv_quick_en">English CV (PDF)</span>
+              </a>
+              <a href="#cv-downloads" class="btn btn-ghost btn-sm" data-cv-jump="cv-inline-viewer" data-i18n="cv_quick_preview">مشاهده پیش‌نمایش A4</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="education">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="edu_kicker">مسیر آکادمیک</div>
+            <h2 class="section-title" data-i18n="edu_title">سوابق تحصیلی و خط زمانی رشد علمی</h2>
+            <p class="section-desc" data-i18n="edu_subtitle">سیر رشد علمی و فنی از دبیرستان فرزانگان ۱ (سمپاد) تا پژوهش در هوش مصنوعی پزشکی و امنیت هوش مصنوعی.</p>
+          </div>
+
+          <div class="grid-2" id="educationContainer"></div>
+
+          <div class="timeline-wrap">
+            <h3 class="subsection-title" data-i18n="timeline_title">خط زمانی دستاوردها (۱۳۹۷ تا ۱۴۰۵ / 2018-2026)</h3>
+            <div class="timeline" id="timelineContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="skills_kicker">توانمندی‌ها</div>
+            <h2 class="section-title" data-i18n="skills_title">مهارت‌های فنی، هوش مصنوعی و امنیت</h2>
+            <p class="section-desc" data-i18n="skills_subtitle">ترکیبی از ابزارهای یادگیری عمیق، تصویربرداری پزشکی، امنیت هوش مصنوعی، زیرساخت و مهارت‌های مدیریتی.</p>
+          </div>
+
+          <div class="filter-bar skill-filter-bar" role="tablist" aria-label="Filter skills by domain">
+            <button type="button" class="skill-filter-btn active" data-skill-filter="all" role="tab" aria-selected="true" data-i18n="skill_filter_all">همه حوزه‌ها</button>
+            <button type="button" class="skill-filter-btn" data-skill-filter="dl" role="tab" aria-selected="false" data-i18n="skill_filter_dl">یادگیری عمیق و برنامه‌نویسی</button>
+            <button type="button" class="skill-filter-btn" data-skill-filter="security" role="tab" aria-selected="false" data-i18n="skill_filter_sec">امنیت AI و حریم خصوصی</button>
+            <button type="button" class="skill-filter-btn" data-skill-filter="vision" role="tab" aria-selected="false" data-i18n="skill_filter_vis">بینایی ماشین و علم داده</button>
+            <button type="button" class="skill-filter-btn" data-skill-filter="systems" role="tab" aria-selected="false" data-i18n="skill_filter_sys">سیستم‌ها و زیرساخت</button>
+          </div>
+
+          <div class="grid-2" id="skillsContainer"></div>
+
+          <div class="competency-grid">
+            <div class="card">
+              <h3 style="margin-bottom:14px;" data-i18n="soft_skills_title">مهارت‌های فردی و مدیریتی</h3>
+              <div class="tag-row" id="softSkillsContainer"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:14px;" data-i18n="languages_title">مهارت‌های زبانی</h3>
+              <div class="lang-list" id="languagesContainer"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="honors">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="honors_kicker">دستاوردها</div>
+            <h2 class="section-title" data-i18n="honors_title">افتخارات علمی، پژوهشی و سوابق اجرایی</h2>
+            <p class="section-desc" data-i18n="honors_subtitle">رتبه‌ها و تقدیرنامه‌های ثبت‌شده در مسابقات ریاضی، جشنواره‌های پژوهش و فعالیت‌های اجرایی سمپاد.</p>
+          </div>
+
+          <div class="grid-2" id="honorsContainer"></div>
+        </div>
+      </section>
+
+      <section class="section" id="cv-downloads">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="cv_hub_kicker">نسخه رسمی قابل چاپ</div>
+            <h2 class="section-title" data-i18n="cv_hub_title">مرکز دانلود رزومه (فارسی و انگلیسی)</h2>
+            <p class="section-desc" data-i18n="cv_hub_subtitle">فایل‌های رسمی دوصفحه‌ای A4 به دو زبان فارسی و انگلیسی همراه با لینک مستقیم انگلیسی برای مکاتبات بین‌المللی.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card cv-card tilt-card" data-tilt>
+              <div class="card-top-row">
+                <span class="pill pill-accent" data-i18n="cv_fa_badge">نسخه فارسی · A4 (آپدیت دی ۱۴۰۵)</span>
+                <span class="mono muted-inline" style="font-size:0.78rem;">PDF / HTML</span>
+              </div>
+              <h3 data-i18n="cv_fa_title">رزومه کامل علمی و حرفه‌ای (فارسی)</h3>
+              <p data-i18n="cv_fa_desc">نسخه رسمی و به‌روز دوصفحه‌ای راست‌به‌چپ شامل پالایش رابطه‌ای ۷۵۴ رادیوگرافی ایمپلنت، بخش‌بندی BraTS 2020 با برآورد عدم‌قطعیت، دوره ۱۲‌جلدی امنیت AI و بنچمارک چندوجهی HAM10000 (ROC-AUC = 0.9513).</p>
+              <div class="cv-btn-row">
+                <a href="./assets/CV_Masoome_Abouie_Mehrizi_FA.pdf" download class="btn btn-primary btn-sm btn-magnetic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="btn_download_pdf">دانلود PDF</span>
+                </a>
+                <a href="./assets/CV_Masoome_Abouie_Mehrizi_FA.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <span data-i18n="btn_open_web">مشاهده نسخه وب قابل چاپ</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card cv-card tilt-card" data-tilt>
+              <div class="card-top-row">
+                <span class="pill pill-accent" data-i18n="cv_en_badge">English Academic · A4 (Dec 2026)</span>
+                <span class="mono muted-inline" style="font-size:0.78rem;">PDF / HTML / ?lang=en</span>
+              </div>
+              <h3 data-i18n="cv_en_title">رزومه آکادمیک انگلیسی (English CV)</h3>
+              <p data-i18n="cv_en_desc">نسخه بین‌المللی و به‌روز دوصفحه‌ای چپ‌به‌راست همراه با شناسه ORCID، مخازن کد GitHub، نتایج کمی HAM10000 و جزئیات دو مقاله در حال تدوین برای مکاتبات با اساتید و اپلای.</p>
+              <div class="cv-btn-row">
+                <a href="./assets/CV_Masoome_Abouie_Mehrizi_EN.pdf" download class="btn btn-primary btn-sm btn-magnetic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="btn_download_pdf">دانلود PDF</span>
+                </a>
+                <a href="./assets/CV_Masoome_Abouie_Mehrizi_EN.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  <span data-i18n="btn_open_web">مشاهده نسخه وب قابل چاپ</span>
+                </a>
+                <button type="button" class="btn btn-ghost btn-sm" data-copy="https://abouie2006.github.io/?lang=en">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <span data-i18n="btn_copy_en_url">کپی لینک انگلیسی (?lang=en)</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Inline A4 Print-Ready CV Previewer -->
+          <div class="cv-inline-viewer" id="cv-inline-viewer">
+            <div class="cv-inline-toolbar">
+              <div class="cv-inline-title-group">
+                <h3 data-i18n="cv_preview_title">پیش‌نمایش زنده نسخه رسمی A4</h3>
+                <span class="mono muted-inline" id="cvInlineCurrentLabel">CV_Masoome_Abouie_Mehrizi_FA.html</span>
+              </div>
+              <div class="cv-inline-controls">
+                <button type="button" class="filter-btn active" id="cvPreviewFaBtn" data-cv-preview="fa" data-i18n="cv_preview_fa">نسخه فارسی (FA A4)</button>
+                <button type="button" class="filter-btn" id="cvPreviewEnBtn" data-cv-preview="en" data-i18n="cv_preview_en">English CV (EN A4)</button>
+                <a href="./assets/CV_Masoome_Abouie_Mehrizi_FA.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="cvPreviewOpenBtn" data-i18n="cv_preview_open">باز کردن و چاپ</a>
+                <button type="button" class="btn btn-ghost btn-sm" id="cvPreviewToggleBtn" aria-expanded="true" aria-controls="cvInlineFrameWrap" data-i18n="cv_preview_toggle_hide">بستن پیش‌نمایش</button>
+              </div>
+            </div>
+            <div class="cv-inline-frame-wrap" id="cvInlineFrameWrap">
+              <iframe id="cvInlineFrame" class="cv-inline-frame" src="./assets/CV_Masoome_Abouie_Mehrizi_FA.html" title="Official A4 Curriculum Vitae Preview" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         TAB 5: BLOG (Technical Research Notes)
+         ================================================================ -->
+    <div class="view-panel" id="panel-blog" data-view="blog">
+      <section class="section" id="notes">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="notes_kicker">یادداشت‌های تخصصی</div>
+            <h1 class="section-title" data-i18n="notes_title">یادداشت‌های پژوهشی کوتاه</h1>
+            <p class="section-desc" data-i18n="notes_subtitle">تحلیل‌های مختصر درباره امنیت هوش مصنوعی، کالیبراسیون عدم‌قطعیت در MRI مغز، مهندسی داده رابطه‌ای و جلوگیری از نشت داده.</p>
+          </div>
+
+          <div class="grid-2" id="notesContainer"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         TAB 6: NOW (Current Focus + Direct Contact)
+         ================================================================ -->
+    <div class="view-panel" id="panel-now" data-view="now">
+      <section class="section" id="now">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="now_kicker">وضعیت فعلی</div>
+            <h1 class="section-title" data-i18n="now_title">اکنون روی چه چیزی کار می‌کنم؟</h1>
+            <p class="section-desc" data-i18n="now_subtitle">مرور کوتاه و واقعی فعالیت‌های جاری پژوهشی، مطالعاتی و دانشگاهی (دی ۱۴۰۵ / دسامبر 2026).</p>
+          </div>
+
+          <div class="now-grid" id="nowContainer"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="contact">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-kicker" data-i18n="contact_kicker">ارتباط مستقیم</div>
+            <h2 class="section-title" data-i18n="contact_title">تماس مستقیم و ارسال پیام</h2>
+            <p class="section-desc" data-i18n="contact_subtitle">راه‌های ارتباطی رسمی و فرم آماده‌سازی سریع ایمیل برای هماهنگی‌های علمی و پژوهشی.</p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="card">
+              <h3 style="margin-bottom:16px;" data-i18n="direct_contact_title">راه‌های ارتباطی مستقیم</h3>
+              <div class="contact-list">
+                <div class="contact-row">
+                  <div class="contact-row-main">
+                    <div class="contact-row-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div>
+                      <div class="contact-row-label" data-i18n="label_email">ایمیل</div>
+                      <a class="contact-row-value ltr" href="mailto:masoomeabouie2018@gmail.com">masoomeabouie2018@gmail.com</a>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-mini-btn" data-copy="masoomeabouie2018@gmail.com" data-i18n="btn_copy">کپی</button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-row-main">
+                    <div class="contact-row-icon orcid-icon" aria-hidden="true">
+                      <span class="orcid-txt">iD</span>
+                    </div>
+                    <div>
+                      <div class="contact-row-label"><span class="ltr">ORCID</span></div>
+                      <a class="contact-row-value ltr mono" href="https://orcid.org/0009-0004-6214-1332" target="_blank" rel="noopener noreferrer">0009-0004-6214-1332</a>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-mini-btn" data-copy="https://orcid.org/0009-0004-6214-1332" data-i18n="btn_copy">کپی</button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-row-main">
+                    <div class="contact-row-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.42c.24-.98-.35-1.36-.99-1.12L2.88 10.3c-1.23.48-1.21 1.18-.22 1.48l4.62 1.44 10.71-6.75c.5-.31.96-.14.58.2L9.9 14.5l-.32 4.74c.47 0 .68-.21.94-.46l2.25-2.18 4.68 3.46c.86.48 1.48.23 1.7-.8l3.08-14.5c0-.02-.29-.34-.29-.34z"/></svg>
+                    </div>
+                    <div>
+                      <div class="contact-row-label" data-i18n="label_telegram">تلگرام</div>
+                      <a class="contact-row-value ltr" href="https://t.me/abouiemhrz" target="_blank" rel="noopener noreferrer">@abouiemhrz</a>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-mini-btn" data-copy="@abouiemhrz" data-i18n="btn_copy">کپی</button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-row-main">
+                    <div class="contact-row-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div>
+                      <div class="contact-row-label" data-i18n="label_phone">شماره تماس</div>
+                      <a class="contact-row-value ltr" href="tel:+989126349346">+98 912 634 9346</a>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-mini-btn" data-copy="+989126349346" data-i18n="btn_copy">کپی</button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-row-main">
+                    <div class="contact-row-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </div>
+                    <div>
+                      <div class="contact-row-label"><span class="ltr">LinkedIn</span></div>
+                      <a class="contact-row-value ltr" href="https://www.linkedin.com/in/masoome-abouie-mehrizi-b6771b40a" target="_blank" rel="noopener noreferrer">linkedin.com/in/masoome-abouie-mehrizi-b6771b40a</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-row-main">
+                    <div class="contact-row-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                    </div>
+                    <div>
+                      <div class="contact-row-label"><span class="ltr">GitHub</span></div>
+                      <a class="contact-row-value ltr" href="https://github.com/Abouie2006" target="_blank" rel="noopener noreferrer">github.com/Abouie2006</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:14px;" data-i18n="composer_title">ارسال پیام سریع (ایمیل)</h3>
+              <form id="contactForm" class="form-grid">
+                <div class="field">
+                  <label for="senderName" data-i18n="form_name_label">نام و نام خانوادگی</label>
+                  <input type="text" id="senderName" name="senderName" required placeholder="مثلاً: دکتر علی رضایی">
+                </div>
+                <div class="field">
+                  <label for="msgSubject" data-i18n="form_subject_label">موضوع پیام</label>
+                  <input type="text" id="msgSubject" name="msgSubject" required placeholder="پیشنهاد همکاری پژوهشی در هوش مصنوعی پزشکی">
+                </div>
+                <div class="field">
+                  <label for="msgBody" data-i18n="form_body_label">متن پیام</label>
+                  <textarea id="msgBody" name="msgBody" required placeholder="پیام خود را اینجا بنویسید..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-magnetic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  <span data-i18n="form_submit">آماده‌سازی و ارسال در برنامه ایمیل</span>
+                </button>
+                <p class="form-note" data-i18n="form_note">این فرم بدون نیاز به سرور کار می‌کند و ایمیل را به‌صورت پیش‌فرض در برنامه ایمیل دستگاه شما آماده می‌کند.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer_copy">© ۱۴۰۵ معصومه ابویی مهریزی: طراحی‌شده بر پایه مستندات واقعی رزومه آکادمیک.</p>
+      <div class="footer-links">
+        <a href="#home" data-nav-section="home" data-i18n="nav_home">خانه</a>
+        <a href="#certificates" data-nav-section="certificates" data-i18n="nav_certificates">گواهینامه‌ها</a>
+        <a href="https://orcid.org/0009-0004-6214-1332" target="_blank" rel="noopener noreferrer" class="ltr">ORCID</a>
+        <a href="https://github.com/Abouie2006" target="_blank" rel="noopener noreferrer" class="ltr">GitHub</a>
+        <a href="https://www.linkedin.com/in/masoome-abouie-mehrizi-b6771b40a" target="_blank" rel="noopener noreferrer" class="ltr">LinkedIn</a>
+        <a href="https://t.me/abouiemhrz" target="_blank" rel="noopener noreferrer" class="ltr">Telegram</a>
+        <a href="mailto:masoomeabouie2018@gmail.com" class="ltr">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Ledger Hover Preview (desktop pointer devices) -->
+  <div class="ledger-preview" id="ledgerPreview" aria-hidden="true"></div>
+
+  <!-- Native Modal Dialog (Case Studies, BibTeX Citations & Research Notes) -->
+  <dialog class="app-modal" id="appModal" closedby="any" aria-labelledby="modalTitle">
+    <div class="modal-dialog-inner">
+      <div class="modal-header">
+        <div class="modal-header-text">
+          <div class="modal-kicker" id="modalKicker"></div>
+          <h1 class="modal-title" id="modalTitle"></h1>
+        </div>
+        <button type="button" class="circle-btn modal-close" id="modalCloseBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Native Certificate Lightbox Dialog (Redacted FA / Translated EN) -->
+  <dialog class="cert-lightbox" id="certLightbox" closedby="any" aria-labelledby="certLbTitle">
+    <div class="cert-lb-inner">
+      <div class="cert-lb-head">
+        <div class="cert-lb-title-wrap">
+          <h1 class="cert-lb-title" id="certLbTitle"></h1>
+          <p class="cert-lb-sub" id="certLbSub"></p>
+        </div>
+        <div class="cert-lb-nav">
+          <button type="button" class="pill-ctrl" id="certLbPrev" data-i18n="lb_prev">قبلی</button>
+          <button type="button" class="pill-ctrl" id="certLbNext" data-i18n="lb_next">بعدی</button>
+          <button type="button" class="circle-btn" id="certLbClose" aria-label="Close preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cert-lb-media">
+        <img id="certLbImg" src="" alt="">
+      </div>
+      <div class="cert-lb-foot">
+        <div class="cert-lb-meta">
+          <span class="pill pill-accent" id="certLbPrivacy"></span>
+          <span class="muted-inline" id="certLbDate"></span>
+        </div>
+        <div class="cert-lb-actions">
+          <a class="btn btn-secondary btn-sm" id="certLbPdf" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_pdf">مشاهده PDF</a>
+          <a class="btn btn-primary btn-sm" id="certLbVerify" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="btn_verify">استعلام رسمی</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Command Palette Dialog (Cmd+K / Ctrl+K / '/') -->
+  <dialog class="cmd-dialog" id="cmdDialog" closedby="any" aria-labelledby="cmdDialogTitle">
+    <h1 class="sr-only" id="cmdDialogTitle" data-i18n="cmd_title">جستجو و ناوبری سریع</h1>
+    <div class="cmd-shell">
+      <div class="cmd-search-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input
+          type="search"
+          id="cmdInput"
+          class="cmd-input"
+          autofocus
+          autocomplete="off"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="cmdList"
+          aria-autocomplete="list"
+          placeholder="جستجوی بخش‌ها، پژوهش‌ها، گواهینامه‌ها یا دستورات..."
+        >
+        <button type="button" class="circle-btn cmd-close-btn" id="cmdCloseBtn" aria-label="Close command palette">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox" aria-label="Commands"></div>
+      <div class="cmd-footer">
+        <span data-i18n="cmd_hint_nav">↑↓ جابه‌جایی</span>
+        <span data-i18n="cmd_hint_enter">Enter اجرا</span>
+        <span data-i18n="cmd_hint_esc">Esc بستن</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
